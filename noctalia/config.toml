@@ -10,9 +10,18 @@ radius_bottom_left = 0
 radius_bottom_right = 0
 radius_top_left = 0
 radius_top_right = 0
-start = [ "control-center", "media", "audio_visualizer" ]
+start = [ "control-center", "gap-logo", "media", "gap-media", "audio_visualizer" ]
 scale = 1.15
 thickness = 42
+
+# Extra room around the media widget, on top of the bar's own widget spacing.
+[widget.gap-logo]
+type = "spacer"
+length = 10
+
+[widget.gap-media]
+type = "spacer"
+length = 8
 
 [widget.clock]
 format = "{:%I:%M %p}"
