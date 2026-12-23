@@ -35,7 +35,7 @@ source = "custom"
 custom_palette = "Tidepool"
 
 [theme.templates]
-builtin_ids = [ "kitty", "umbriel", "kcolorscheme" ]
+builtin_ids = [ "kitty", "umbriel", "kcolorscheme", "luciole" ]
 
 # Shorter toasts: 3 s instead of the 6 s default, for every app and urgency.
 [notification.filter.all]

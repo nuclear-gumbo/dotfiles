@@ -125,7 +125,7 @@ blur = true
 
 # Opacity rule
 [[window_rule]]
-match.app_id = ['Bitwarden$', '^dev\.zed\.Zed$', '^kitty$', 'nemo$']
+match.app_id = ['Bitwarden$', '^dev\.zed\.Zed$', '^kitty$', 'nemo$', '^dev\.noctalia\.luciole$']
 opacity = 0.85
 
 [[window_rule]]
