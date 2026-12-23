@@ -63,6 +63,11 @@ softness = 30
 offset_x = 0
 offset_y = 5
 
+[appearance.blur]
+enabled = true
+radius = 5
+passes = 2
+
 [colors]
 # noctalia.kdl shadow color
 shadow = "#15161E70"
@@ -113,6 +118,10 @@ match.app_id = 'com\.libretro\.RetroArch'
 default_floating = true
 default_floating_size_px = { width = 1200 }
 default_position = { x = 168, y = 96, anchor = "top_left" }
+
+# Blur behind translucent windows
+[[window_rule]]
+blur = true
 
 # Opacity rule
 [[window_rule]]
