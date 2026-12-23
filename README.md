@@ -2,6 +2,18 @@
 
 Each folder is linked to the same name in `~/.config`. Custom color palettes are in `color-palettes`.
 
+![Desktop](assets/desktop1.png)
+
+![Overview](assets/desktop2.png)
+
+| kitty | eza |
+| --- | --- |
+| ![kitty](assets/kitty1.png) | ![eza](assets/eza1.png) |
+| **nvim** | **zed** |
+| ![nvim](assets/nvim1.png) | ![zed](assets/zed1.png) |
+| **luciole** | **btop** |
+| ![luciole](assets/luciole1.png) | ![btop](assets/btop1.png) |
+
 ## Install
 
 Requires `git` and `just`.
