@@ -1,0 +1,72 @@
+# Tokyo Night, softened: lower saturation and luminance for glare sensitivity
+# Previous version: colors.toml.bak
+
+[colors]
+primary = "#7783b4"
+on_primary = "#1a1b26"
+primary_container = "#283457"
+on_primary_container = "#b4bbd9"
+
+secondary = "#cfae7c"
+on_secondary = "#1a1b26"
+secondary_container = "#2b3a4f"
+on_secondary_container = "#a6c0cc"
+
+tertiary = "#a593d0"
+on_tertiary = "#1a1b26"
+tertiary_container = "#463d5e"
+on_tertiary_container = "#d6cdee"
+
+error = "#e0899a"
+on_error = "#1a1b26"
+error_container = "#5c2a36"
+on_error_container = "#f2d0d7"
+
+surface = "#1a1b26"
+surface_container_low = "#1f2335"
+surface_container = "#24283b"
+surface_container_high = "#292e42"
+surface_container_highest = "#343a55"
+on_surface = "#b4bbd9"
+on_surface_variant = "#8f96b8"
+
+outline_variant = "#3b4261"
+hover = "#cfae7c"
+on_hover = "#1a1b26"
+shadow = "#000000"
+scrim = "#000000"
+
+[dark]
+primary = "#7783b4"
+on_primary = "#1a1b26"
+primary_container = "#283457"
+on_primary_container = "#b4bbd9"
+
+secondary = "#cfae7c"
+on_secondary = "#1a1b26"
+secondary_container = "#2b3a4f"
+on_secondary_container = "#a6c0cc"
+
+tertiary = "#a593d0"
+on_tertiary = "#1a1b26"
+tertiary_container = "#463d5e"
+on_tertiary_container = "#d6cdee"
+
+error = "#e0899a"
+on_error = "#1a1b26"
+error_container = "#5c2a36"
+on_error_container = "#f2d0d7"
+
+surface = "#1a1b26"
+surface_container_low = "#1f2335"
+surface_container = "#24283b"
+surface_container_high = "#292e42"
+surface_container_highest = "#343a55"
+on_surface = "#b4bbd9"
+on_surface_variant = "#8f96b8"
+
+outline_variant = "#3b4261"
+hover = "#cfae7c"
+on_hover = "#1a1b26"
+shadow = "#000000"
+scrim = "#000000"

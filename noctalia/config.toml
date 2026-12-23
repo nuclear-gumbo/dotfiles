@@ -1,0 +1,44 @@
+# Bar layout; workspaces centered, icon-only indicators, 12-hour clock with date.
+
+[bar.default]
+center = [ "workspaces" ]
+end = [ "tray", "network", "bluetooth", "volume", "brightness", "battery", "clock" ]
+margin_ends = 0
+position = "bottom"
+radius = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+radius_top_left = 0
+radius_top_right = 0
+start = [ "control-center", "media", "audio_visualizer" ]
+scale = 1.15
+thickness = 42
+
+[widget.clock]
+format = "{:%I:%M %p}"
+tooltip_format = "{:%A, %B %d, %Y}"
+
+[widget.network]
+show_label = false
+
+[widget.volume]
+show_label = false
+
+[widget.brightness]
+show_label = false
+
+# Tidepool: custom palette in palettes/Tidepool.json. Tokyo Night backup:
+# ~/.local/share/theme-backups/tokyo-night-2026-12-20/
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "Tidepool"
+
+[theme.templates]
+builtin_ids = [ "kitty", "umbriel", "kcolorscheme" ]
+
+# Shorter toasts: 3 s instead of the 6 s default, for every app and urgency.
+[notification.filter.all]
+enabled = true
+match_content = ".*"
+override_duration = 3000

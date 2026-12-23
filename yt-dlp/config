@@ -1,0 +1,6 @@
+# Always extract audio
+-x
+
+# Save all videos in "Tag" folder - represents files that need
+# to be tagged by beets
+-o ~/Music/Tag/%(title)s.%(ext)s

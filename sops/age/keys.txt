@@ -1,0 +1,7 @@
+#       Serial: 33206470, Slot: 1
+#         Name: yubi-master1
+#      Created: Tue, 21 Jul 2026 01:13:12 +0000
+#   PIN policy: Once   (A PIN is required once per session, if set)
+# Touch policy: Cached (A physical touch is required for decryption, and is cached for 15 seconds)
+#    Recipient: age1yubikey1qd84d0gr6gw0kdjztwkgk8h2k5f5477c2eng5j3d9c5qavmeylwx29fcsa5
+AGE-PLUGIN-YUBIKEY-1C6C05QVZ44Z9QZQ673UUC

@@ -1,0 +1,289 @@
+# Umbriel config, translated from ~/Projects/nixos/config/niri/config.laptop.kdl.
+# Check edits with `umbriel config validate`. Reference: https://docs.noctalia.dev/umbriel/
+
+# Noctalia writes its theme colors here, as noctalia.kdl does for niri.
+[include.optional]
+files = ["noctalia.toml"]
+
+[general]
+# pam_kwallet_init hands the login password to ksecretd (KWallet), as Plasma does.
+# Noctalia waits up to 5s for ksecretd to own org.freedesktop.secrets, so its first
+# secret lookup does not D-Bus-activate a second, locked ksecretd.
+autostart = ["/usr/libexec/pam_kwallet_init; i=0; until busctl --user status org.freedesktop.secrets >/dev/null 2>&1 || [ $i -ge 50 ]; do i=$((i+1)); sleep 0.1; done; exec noctalia"]
+# hotkey-overlay { skip-at-startup }
+show_cheatsheet = false
+
+# ==============================================================================
+# Input
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+sensitivity = 0.2
+accel_profile = "adaptive"
+scroll_method = "two_finger"
+disable_on_external_mouse = true
+
+[[input.device]]
+name = "TPPS/2 Elan TrackPoint"
+sensitivity = 0.25
+accel_profile = "adaptive"
+
+# Focus changes only on click or keyboard, never on hover.
+[input.focus]
+follows_mouse = "off"
+follows_mouse_max_scroll = 0.0
+
+# warp-mouse-to-focus and cursor { }
+[input.cursor]
+theme = "Future-cursors"
+size = 24
+follows_focus = true
+hide_when_typing = true
+hide_timeout_ms = 10000
+
+# ==============================================================================
+# Outputs
+[output.eDP-1]
+# mode = "1920x1200@60.002"
+scale = 1.25
+
+# ==============================================================================
+# Appearance
+
+[appearance]
+prefer_no_csd = true
+# niri focus-ring width 1.5; Umbriel takes whole pixels.
+border_width = 2
+corner_radius = 12
+
+[appearance.shadow]
+enabled = true
+softness = 30
+offset_x = 0
+offset_y = 5
+
+[colors]
+# noctalia.kdl shadow color
+shadow = "#15161E70"
+
+# ==============================================================================
+# Layout
+
+[layout]
+mode = "scrolling"
+gap = 12
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+
+# ==============================================================================
+# Workspaces: niri's named "1" to "4", kept when empty; more are added as needed.
+
+[[workspace]]
+name = "1"
+
+[[workspace]]
+name = "2"
+
+[[workspace]]
+name = "3"
+
+[[workspace]]
+name = "4"
+
+# ==============================================================================
+# Window rules
+
+[[window_rule]]
+match.app_id = 'firefox$'
+match.title = '^Picture-in-Picture$'
+default_floating = true
+
+[[window_rule]]
+match.app_id = 'zen$'
+corner_radius = 8
+default_workspace = "3"
+default_maximize = true
+
+[[window_rule]]
+match.app_id = 'com\.libretro\.RetroArch'
+default_floating = true
+default_floating_size_px = { width = 1200 }
+default_position = { x = 168, y = 96, anchor = "top_left" }
+
+# Opacity rule
+[[window_rule]]
+match.app_id = ['Bitwarden$', '^dev\.zed\.Zed$', '^kitty$', 'nemo$']
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = ['^org\.keepassxc\.KeePassXC$', '^org\.gnome\.World\.Secrets$', 'Bitwarden$']
+block_capture = true
+
+[[window_rule]]
+match.app_id = 'nemo$'
+default_floating = true
+default_floating_size_px = { width = 1000, height = 900 }
+default_position = { x = 0, y = 15, anchor = "top" }
+
+[[window_rule]]
+match.app_id = 'Bitwarden'
+default_scrolling_extent_px = 1054
+default_floating_size_px = { width = 1054, height = 900 }
+default_position = { x = 0, y = 15, anchor = "top" }
+
+# ==============================================================================
+# Keybinds. This table replaces Umbriel's built-in binds.
+
+[keybinds]
+"Mod+Shift+Slash" = "cheatsheet-toggle"
+
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Super+Shift+L" = { action = "spawn noctalia msg session lock", repeat = false }
+
+"Mod+Z" = { action = "spawn /home/gumbo/.tarball-installations/zen/zen", repeat = false }
+"Mod+X" = { action = "spawn zedit", repeat = false }
+"Mod+B" = { action = "spawn /opt/Bitwarden/bitwarden", repeat = false }
+"Mod+N" = { action = "spawn kitty nvim", repeat = false }
+"Mod+Space" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Shift+B" = { action = "spawn kitty btop", repeat = false }
+
+# Noctalia media controls
+"Ctrl+Alt+Space" = { action = "spawn noctalia msg media toggle", repeat = false }
+"Ctrl+Alt+Left" = "spawn noctalia msg media previous"
+"Ctrl+Alt+Right" = "spawn noctalia msg media next"
+"Mod+Shift+M" = { action = "spawn noctalia msg panel-toggle control-center media", repeat = false }
+"Mod+M" = { action = "spawn mute-focused", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+L" = "window-focus-right"
+
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+J" = "window-move-down"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+L" = "column-move-right"
+
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Shift+Home" = "column-move-to-first"
+"Mod+Shift+End" = "column-move-to-last"
+
+"Mod+Ctrl+Shift+Page_Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Shift+Page_Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+Shift+U" = "column-move-to-workspace-next"
+"Mod+Ctrl+Shift+I" = "column-move-to-workspace-previous"
+
+# Workspace movement
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
+
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
+
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Shift+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Shift+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Shift+WheelRight" = "column-move-right"
+"Mod+Shift+WheelLeft" = "column-move-left"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "column-move-to-workspace --index 1"
+"Mod+Shift+2" = "column-move-to-workspace --index 2"
+"Mod+Shift+3" = "column-move-to-workspace --index 3"
+"Mod+Shift+4" = "column-move-to-workspace --index 4"
+"Mod+Shift+5" = "column-move-to-workspace --index 5"
+"Mod+Shift+6" = "column-move-to-workspace --index 6"
+"Mod+Shift+7" = "column-move-to-workspace --index 7"
+"Mod+Shift+8" = "column-move-to-workspace --index 8"
+"Mod+Shift+9" = "column-move-to-workspace --index 9"
+
+# Switches focus between the current and the previous workspace.
+"Mod+Tab" = "workspace-focus-last"
+
+# Move the focused window in and out of a column.
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+# Consume the window on the right into the focused column.
+"Mod+Comma" = "window-consume-from-right"
+# Closest to niri's expel-window-from-column: splits the focused window out to the right.
+"Mod+Period" = "window-consume-or-expel-right"
+
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-secondary-extent"
+
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+
+"Mod+C" = "column-center"
+
+# Finer width adjustments.
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+# Finer height adjustments when in a column with other windows.
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+# Move the focused window between the floating and the tiling layout.
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# Screenshots go through Noctalia; set its save folder to ~/Pictures/Screenshots.
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# The quit action asks for confirmation.
+"Mod+Shift+E" = { action = "session-quit", repeat = false }
+"Shift+Alt+Delete" = { action = "session-quit", repeat = false }
+
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }
+
+# Qt apps read KDE's settings (~/.config/kdeglobals): Breeze Dark colors, Papirus icons.
+[environment]
+QT_QPA_PLATFORMTHEME = "kde"

@@ -1,0 +1,73 @@
+# Breeze Dark — matches /usr/share/color-schemes/BreezeDark.colors
+# with the KDE accent (#00d3b8) muted to #285f59; text and accents softened for glare sensitivity
+# Tokyo Night version: colors.toml.tokyo-night
+
+[colors]
+primary = "#285f59"
+on_primary = "#d6dfde"
+primary_container = "#1f4440"
+on_primary_container = "#a9c4c0"
+
+secondary = "#52809a"
+on_secondary = "#141618"
+secondary_container = "#1e5774"
+on_secondary_container = "#a3b9c7"
+
+tertiary = "#7d6589"
+on_tertiary = "#d6dfde"
+tertiary_container = "#4a2f57"
+on_tertiary_container = "#c9b6d2"
+
+error = "#ad5f67"
+on_error = "#141618"
+error_container = "#5c2228"
+on_error_container = "#d9b3b7"
+
+surface = "#141618"
+surface_container_low = "#1d1f22"
+surface_container = "#202326"
+surface_container_high = "#292c30"
+surface_container_highest = "#363a3f"
+on_surface = "#d0d4d6"
+on_surface_variant = "#959ca3"
+
+outline_variant = "#3e4247"
+hover = "#285f59"
+on_hover = "#d6dfde"
+shadow = "#000000"
+scrim = "#000000"
+
+[dark]
+primary = "#285f59"
+on_primary = "#d6dfde"
+primary_container = "#1f4440"
+on_primary_container = "#a9c4c0"
+
+secondary = "#52809a"
+on_secondary = "#141618"
+secondary_container = "#1e5774"
+on_secondary_container = "#a3b9c7"
+
+tertiary = "#7d6589"
+on_tertiary = "#d6dfde"
+tertiary_container = "#4a2f57"
+on_tertiary_container = "#c9b6d2"
+
+error = "#ad5f67"
+on_error = "#141618"
+error_container = "#5c2228"
+on_error_container = "#d9b3b7"
+
+surface = "#141618"
+surface_container_low = "#1d1f22"
+surface_container = "#202326"
+surface_container_high = "#292c30"
+surface_container_highest = "#363a3f"
+on_surface = "#d0d4d6"
+on_surface_variant = "#959ca3"
+
+outline_variant = "#3e4247"
+hover = "#285f59"
+on_hover = "#d6dfde"
+shadow = "#000000"
+scrim = "#000000"
