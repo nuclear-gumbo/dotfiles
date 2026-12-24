@@ -52,3 +52,23 @@ link:
             echo "linked $dest"
         fi
     done
+
+# Link the Zen Browser theme into the active profile (restart Zen after)
+zen:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    zen="{{config}}/zen"
+    profile="$zen/$(sed -n 's/^Default=//p' "$zen/installs.ini" | head -n1)"
+    [[ -f "$profile/prefs.js" ]] || { echo "No Zen profile found, start Zen once first" >&2; exit 1; }
+    mkdir -p "$profile/chrome"
+    for name in userChrome userContent; do
+        dest="$profile/chrome/$name.css"
+        if [[ -e "$dest" && ! -L "$dest" ]]; then
+            echo "skipped $dest, already exists"
+            continue
+        fi
+        ln -sfn "$PWD/noctalia/generated/zen-$name.css" "$dest"
+        echo "linked $dest"
+    done
+    pref='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
+    grep -qsF "$pref" "$profile/user.js" || echo "$pref" >> "$profile/user.js"

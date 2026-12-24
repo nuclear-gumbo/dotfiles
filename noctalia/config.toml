@@ -58,6 +58,14 @@ output_path = "~/.config/eza/theme.yaml"
 input_path = "templates/nvim.lua"
 output_path = "~/.config/nvim/lua/palette.lua"
 
+[theme.templates.user.zen-chrome]
+input_path = "templates/zen-userChrome.css"
+output_path = "~/.config/noctalia/generated/zen-userChrome.css"
+
+[theme.templates.user.zen-content]
+input_path = "templates/zen-userContent.css"
+output_path = "~/.config/noctalia/generated/zen-userContent.css"
+
 [theme.templates.user.zed]
 input_path = "templates/zed.json"
 output_path = "~/.config/zed/themes/noctalia.json"

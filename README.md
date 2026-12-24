@@ -26,6 +26,8 @@ just link
 
 Existing configs are skipped, so move them out of the way first.
 
+For the Zen Browser theme, run `just zen` and restart Zen.
+
 ## Usage
 
 ```sh
