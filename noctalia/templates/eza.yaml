@@ -1,0 +1,110 @@
+colourful: true
+
+filekinds:
+  normal: {foreground: Default}
+  directory: {foreground: "{{colors.terminal_normal_blue.default.hex}}", is_bold: true}
+  symlink: {foreground: "{{colors.terminal_normal_cyan.default.hex}}"}
+  pipe: {foreground: "{{colors.terminal_normal_yellow.default.hex}}"}
+  block_device: {foreground: "{{colors.terminal_normal_yellow.default.hex}}", is_bold: true}
+  char_device: {foreground: "{{colors.terminal_normal_yellow.default.hex}}", is_bold: true}
+  socket: {foreground: "{{colors.terminal_normal_red.default.hex}}", is_bold: true}
+  special: {foreground: "{{colors.terminal_normal_yellow.default.hex}}"}
+  executable: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true}
+  mount_point: {foreground: "{{colors.terminal_normal_blue.default.hex}}", is_bold: true, is_underline: true}
+
+perms:
+  user_read: {foreground: "{{colors.terminal_normal_yellow.default.hex}}", is_bold: true}
+  user_write: {foreground: "{{colors.terminal_normal_red.default.hex}}", is_bold: true}
+  user_execute_file: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true, is_underline: true}
+  user_execute_other: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true}
+  group_read: {foreground: "{{colors.terminal_normal_yellow.default.hex}}"}
+  group_write: {foreground: "{{colors.terminal_normal_red.default.hex}}"}
+  group_execute: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  other_read: {foreground: "{{colors.terminal_normal_yellow.default.hex}}"}
+  other_write: {foreground: "{{colors.terminal_normal_red.default.hex}}"}
+  other_execute: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  special_user_file: {foreground: "{{colors.terminal_normal_magenta.default.hex}}"}
+  special_other: {foreground: "{{colors.terminal_normal_magenta.default.hex}}"}
+  attribute: {foreground: Default}
+
+size:
+  major: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true}
+  minor: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  number_byte: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true}
+  number_kilo: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true}
+  number_mega: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true}
+  number_giga: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true}
+  number_huge: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true}
+  unit_byte: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  unit_kilo: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  unit_mega: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  unit_giga: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  unit_huge: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+
+users:
+  user_you: {foreground: "{{colors.terminal_normal_yellow.default.hex}}", is_bold: true}
+  user_root: {foreground: Default}
+  user_other: {foreground: Default}
+  group_yours: {foreground: "{{colors.terminal_normal_yellow.default.hex}}", is_bold: true}
+  group_other: {foreground: Default}
+  group_root: {foreground: Default}
+
+links:
+  normal: {foreground: "{{colors.terminal_normal_red.default.hex}}", is_bold: true}
+  multi_link_file: {foreground: "{{colors.terminal_normal_red.default.hex}}", background: "{{colors.terminal_normal_yellow.default.hex}}"}
+
+git:
+  new: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  modified: {foreground: "{{colors.terminal_normal_blue.default.hex}}"}
+  deleted: {foreground: "{{colors.terminal_normal_red.default.hex}}"}
+  renamed: {foreground: "{{colors.terminal_normal_yellow.default.hex}}"}
+  typechange: {foreground: "{{colors.terminal_normal_magenta.default.hex}}"}
+  ignored: {foreground: Default, is_dimmed: true}
+  conflicted: {foreground: "{{colors.terminal_normal_red.default.hex}}"}
+
+git_repo:
+  branch_main: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  branch_other: {foreground: "{{colors.terminal_normal_yellow.default.hex}}"}
+  git_clean: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  git_dirty: {foreground: "{{colors.terminal_normal_yellow.default.hex}}"}
+
+security_context:
+  colon: {foreground: Default, is_dimmed: true}
+  user: {foreground: "{{colors.terminal_normal_blue.default.hex}}"}
+  role: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  typ: {foreground: "{{colors.terminal_normal_yellow.default.hex}}"}
+  range: {foreground: "{{colors.terminal_normal_cyan.default.hex}}"}
+
+file_type:
+  image: {foreground: "{{colors.terminal_normal_magenta.default.hex}}"}
+  video: {foreground: "{{colors.terminal_normal_magenta.default.hex}}", is_bold: true}
+  music: {foreground: "{{colors.terminal_normal_cyan.default.hex}}"}
+  lossless: {foreground: "{{colors.terminal_normal_cyan.default.hex}}", is_bold: true}
+  crypto: {foreground: "{{colors.terminal_normal_green.default.hex}}", is_bold: true}
+  document: {foreground: "{{colors.terminal_normal_green.default.hex}}"}
+  compressed: {foreground: "{{colors.terminal_normal_red.default.hex}}"}
+  temp: {foreground: "{{colors.terminal_normal_white.default.hex}}"}
+  compiled: {foreground: "{{colors.terminal_normal_yellow.default.hex}}"}
+  build: {foreground: "{{colors.terminal_normal_yellow.default.hex}}", is_bold: true, is_underline: true}
+  source: {foreground: "{{colors.terminal_normal_yellow.default.hex}}", is_bold: true}
+
+punctuation: {foreground: "{{colors.terminal_bright_black.default.hex}}", is_bold: true}
+date: {foreground: "{{colors.terminal_normal_blue.default.hex}}"}
+inode: {foreground: "{{colors.terminal_normal_magenta.default.hex}}"}
+blocks: {foreground: "{{colors.terminal_normal_cyan.default.hex}}"}
+header: {foreground: Default, is_underline: true}
+octal: {foreground: "{{colors.terminal_normal_magenta.default.hex}}"}
+flags: {foreground: Default}
+
+symlink_path: {foreground: "{{colors.terminal_normal_cyan.default.hex}}"}
+control_char: {foreground: "{{colors.terminal_normal_red.default.hex}}"}
+broken_symlink: {foreground: "{{colors.terminal_normal_red.default.hex}}"}
+broken_path_overlay: {foreground: Default, is_underline: true}
+
+filenames:
+  # Custom filename-based overrides
+  # Cargo.toml: {icon: {glyph: 🦀}}
+
+extensions:
+  # Custom extension-based overrides
+  # rs: {filename: {foreground: "{{colors.terminal_normal_red.default.hex}}"}, icon: {glyph: 🦀}}

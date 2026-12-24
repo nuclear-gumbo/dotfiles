@@ -46,6 +46,18 @@ custom_palette = "Tidepool"
 [theme.templates]
 builtin_ids = [ "kitty", "umbriel", "kcolorscheme", "luciole" ]
 
+[theme.templates.user.btop]
+input_path = "templates/btop.theme"
+output_path = "~/.config/btop/themes/tidepool.theme"
+
+[theme.templates.user.eza]
+input_path = "templates/eza.yaml"
+output_path = "~/.config/eza/theme.yaml"
+
+[theme.templates.user.zed]
+input_path = "templates/zed.json"
+output_path = "~/.config/zed/themes/noctalia.json"
+
 # Shorter toasts: 3 s instead of the 6 s default, for every app and urgency.
 [notification.filter.all]
 enabled = true
