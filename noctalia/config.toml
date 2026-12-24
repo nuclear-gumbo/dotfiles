@@ -54,6 +54,10 @@ output_path = "~/.config/btop/themes/tidepool.theme"
 input_path = "templates/eza.yaml"
 output_path = "~/.config/eza/theme.yaml"
 
+[theme.templates.user.nvim]
+input_path = "templates/nvim.lua"
+output_path = "~/.config/nvim/lua/palette.lua"
+
 [theme.templates.user.zed]
 input_path = "templates/zed.json"
 output_path = "~/.config/zed/themes/noctalia.json"
