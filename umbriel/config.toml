@@ -128,6 +128,11 @@ blur = true
 match.app_id = ['Bitwarden$', '^dev\.zed\.Zed$', '^kitty$', 'nemo$', '^dev\.noctalia\.luciole$']
 opacity = 0.85
 
+# Lighter touch for the browser, so pages stay readable
+[[window_rule]]
+match.app_id = 'zen$'
+opacity = 0.94
+
 [[window_rule]]
 match.app_id = ['^org\.keepassxc\.KeePassXC$', '^org\.gnome\.World\.Secrets$', 'Bitwarden$']
 block_capture = true
