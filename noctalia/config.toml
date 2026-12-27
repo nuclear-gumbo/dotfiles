@@ -122,8 +122,7 @@ show_app_origin_indicator = false
 # See-through panels; Umbriel blurs what is behind them.
 [shell.panel]
 transparency_mode = "glass"
-# Float above the bar. Attached panels copy the bar's solid background.
-control_center_placement = "floating"
-session_placement = "floating"
-wallpaper_placement = "floating"
-floating_offset = 12
+# Connected to the bar, and as see-through as it is.
+control_center_placement = "attached"
+session_placement = "attached"
+wallpaper_placement = "attached"
