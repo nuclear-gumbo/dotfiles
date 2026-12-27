@@ -53,6 +53,51 @@ link:
         fi
     done
 
+# Switch the color palette: Tidepool or Hearth
+palette name:
+    #!/usr/bin/env python3
+    import json, pathlib, re, subprocess, sys
+    name = sys.argv[1]
+    source = pathlib.Path("color-palettes", name + ".json")
+    if not source.is_file():
+        sys.exit("No such palette. Available: " + ", ".join(sorted(p.stem for p in source.parent.glob("*.json"))))
+    extra = json.loads(source.read_text())["extra"]
+
+    def edit(path, values):
+        path = pathlib.Path(path)
+        text = path.read_text()
+        for pattern, value in values:
+            text, count = re.subn(rf'^({pattern} ?= ?)"[^"]*"', rf'\g<1>"{value}"', text, flags=re.M)
+            if not count:
+                sys.exit(f"{pattern} not found in {path}")
+        return path, text
+
+    # Colors the templates cannot derive from the palette
+    start, mid, end = extra["graph"]
+    changes = [
+        edit("noctalia/templates/btop.theme", [
+            (r"theme\[\w+_start\]", start), (r"theme\[\w+_mid\]", mid), (r"theme\[\w+_end\]", end),
+            (r"theme\[(?:\w+_box|div_line)\]", extra["graph_box"]),
+        ]),
+        edit("noctalia/config.toml", [
+            ("custom_palette", name),
+            ("primary_color", extra["visualizer"][0]), ("secondary_color", extra["visualizer"][1]),
+        ]),
+    ]
+    for path, text in changes:
+        path.write_text(text)
+    for command in (["config-reload"], ["color-scheme-set", "custom", name], ["templates-apply"]):
+        subprocess.run(["noctalia", "msg", *command], check=True, stdout=subprocess.DEVNULL)
+    # Noctalia keeps its own copy of the visualizer once widgets are edited on screen.
+    # Write it last, since switching the palette saves the old one again.
+    state = pathlib.Path.home() / ".local/state/noctalia/settings.toml"
+    if state.is_file() and "primary_color" in state.read_text():
+        path, text = edit(state, [
+            (r" *primary_color", extra["visualizer"][0]), (r" *secondary_color", extra["visualizer"][1]),
+        ])
+        path.write_text(text)
+    print("Switched to", name)
+
 # Link the Zen Browser theme into the active profile (restart Zen after)
 zen:
     #!/usr/bin/env bash

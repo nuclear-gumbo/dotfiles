@@ -44,5 +44,17 @@
         "white": "#d6dde4"
       }
     }
+  },
+  "extra": {
+    "graph": [
+      "#5fd0a0",
+      "#dfc268",
+      "#f0788a"
+    ],
+    "graph_box": "#456876",
+    "visualizer": [
+      "#2f9fbd",
+      "#5fd0a0"
+    ]
   }
 }

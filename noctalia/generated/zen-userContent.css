@@ -3,21 +3,21 @@
 
 @-moz-document url-prefix("about:") {
   :root {
-    --zen-primary-color: #81c7d9 !important;
-    --zen-colors-tertiary: #141a20 !important;
-    --in-content-page-background: #141a20 !important;
-    --in-content-page-color: #d6dde4 !important;
-    --in-content-box-background: #1c242a !important;
-    --in-content-border-color: #384149 !important;
-    --background-color-canvas: #141a20 !important;
-    --background-color-box: #1c242a !important;
-    --text-color: #d6dde4 !important;
-    --text-color-deemphasized: #a9b2bb !important;
-    --link-color: #81c7d9 !important;
-    --color-accent-primary: #81c7d9 !important;
-    --newtab-background-color: #141a20 !important;
-    --newtab-background-color-secondary: #1c242a !important;
-    --newtab-text-primary-color: #d6dde4 !important;
-    --newtab-primary-action-background: #81c7d9 !important;
+    --zen-primary-color: #de7b71 !important;
+    --zen-colors-tertiary: #1f1717 !important;
+    --in-content-page-background: #1f1717 !important;
+    --in-content-page-color: #e5d9d6 !important;
+    --in-content-box-background: #2a2120 !important;
+    --in-content-border-color: #4b3d3c !important;
+    --background-color-canvas: #1f1717 !important;
+    --background-color-box: #2a2120 !important;
+    --text-color: #e5d9d6 !important;
+    --text-color-deemphasized: #bbaca9 !important;
+    --link-color: #de7b71 !important;
+    --color-accent-primary: #de7b71 !important;
+    --newtab-background-color: #1f1717 !important;
+    --newtab-background-color-secondary: #2a2120 !important;
+    --newtab-text-primary-color: #e5d9d6 !important;
+    --newtab-primary-action-background: #de7b71 !important;
   }
 }

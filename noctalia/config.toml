@@ -42,7 +42,7 @@ show_label = false
 [theme]
 mode = "dark"
 source = "custom"
-custom_palette = "Tidepool"
+custom_palette = "Hearth"
 
 [theme.templates]
 builtin_ids = [ "kitty", "umbriel", "kcolorscheme", "luciole" ]
@@ -54,6 +54,10 @@ output_path = "~/.config/btop/themes/tidepool.theme"
 [theme.templates.user.eza]
 input_path = "templates/eza.yaml"
 output_path = "~/.config/eza/theme.yaml"
+
+[theme.templates.user.fastfetch]
+input_path = "templates/fastfetch.jsonc"
+output_path = "~/.config/fastfetch/config.jsonc"
 
 [theme.templates.user.nvim]
 input_path = "templates/nvim.lua"
@@ -101,8 +105,8 @@ wave_thickness = 1.0
 inner_diameter = 0.7
 fade_when_idle = false
 # Deeper versions of the Tidepool teal and green; the glow washes out the originals.
-primary_color = "#2f9fbd"
-secondary_color = "#5fd0a0"
+primary_color = "#c8584f"
+secondary_color = "#e39c5f"
 background = false
 
 [shell]

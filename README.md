@@ -18,6 +18,14 @@ Each folder is linked to the same name in `~/.config`. Custom color palettes are
 | **luciole** | **btop** |
 | ![luciole](assets/luciole1.png) | ![btop](assets/btop1.png) |
 
+## Palettes
+
+Tidepool (above) is cool blues and greens. Hearth is warm reds and browns:
+
+![Hearth](assets/hearth1.png)
+
+Switch with `dots palette Hearth` or `dots palette Tidepool`.
+
 ## Install
 
 Requires `git` and `just`.
@@ -46,6 +54,7 @@ sudo emerge --oneshot gui-apps/noctalia
 dots diff              # show changes
 dots save "message"    # commit and push
 dots add NAME          # start tracking ~/.config/NAME
+dots palette NAME      # switch colors
 ```
 
 `dots` is a fish alias for `just` in this repo.
