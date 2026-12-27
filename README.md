@@ -32,6 +32,14 @@ Existing configs are skipped, so move them out of the way first.
 
 For the Zen Browser theme, run `just zen` and restart Zen.
 
+`patches` has Portage user patches. The Noctalia one makes the simple launcher narrower:
+
+```sh
+sudo mkdir -p /etc/portage/patches
+sudo cp -r patches/* /etc/portage/patches/
+sudo emerge --oneshot gui-apps/noctalia
+```
+
 ## Usage
 
 ```sh

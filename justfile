@@ -41,7 +41,7 @@ link:
     mkdir -p "{{config}}"
     for path in */ *.toml; do
         name="${path%/}"
-        [[ "$name" == color-palettes || "$name" == assets ]] && continue
+        [[ "$name" == color-palettes || "$name" == assets || "$name" == patches ]] && continue
         dest="{{config}}/$name"
         if [[ "$(readlink -f "$dest")" == "$PWD/$name" ]]; then
             continue

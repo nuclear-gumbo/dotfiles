@@ -1,0 +1,11 @@
+--- a/src/shell/launcher/launcher_panel.cpp
++++ b/src/shell/launcher/launcher_panel.cpp
+@@ -1458,7 +1458,7 @@
+ float LauncherPanel::preferredWidth() const {
+   const float browserWidth = m_config != nullptr ? static_cast<float>(m_config->config().shell.launcher.width)
+                                                  : static_cast<float>(ShellConfig::LauncherConfig::kDefaultWidth);
+-  return scaled(usesBrowserLayout() ? browserWidth : 560.0F);
++  return scaled(usesBrowserLayout() ? browserWidth : (m_scopedProviderId.empty() ? 420.0F : 560.0F));
+ }
+ 
+ float LauncherPanel::preferredHeight() const { return scaled(usesBrowserLayout() ? kLauncherHeight : 500.0F); }
