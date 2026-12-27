@@ -6,6 +6,10 @@ Each folder is linked to the same name in `~/.config`. Custom color palettes are
 
 ![Overview](assets/desktop2.png)
 
+![Control center](assets/desktop3.png)
+
+![Launcher](assets/desktop4.png)
+
 | kitty | eza |
 | --- | --- |
 | ![kitty](assets/kitty1.png) | ![eza](assets/eza1.png) |
