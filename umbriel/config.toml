@@ -152,6 +152,12 @@ default_position = { x = 0, y = 15, anchor = "top" }
 # ==============================================================================
 # Layer rules
 
+# Blur behind the bar. It only sits on the wallpaper, so the cheaper cached blur is enough.
+[[layer_rule]]
+match.namespace = "^noctalia-bar-"
+blur = true
+blur_ignore_alpha = 0.2
+
 # Blur behind Noctalia's launcher, panels, notifications and OSDs
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|panel|attached-panel|osd)$"
