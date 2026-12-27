@@ -12,7 +12,7 @@ alias wgu 'sudo wg-quick up wg0'
 alias wgd 'sudo wg-quick down wg0'
 alias dig doggo
 alias dots 'just -f ~/Projects/dotfiles/justfile'
-alias fcow 'fortune | cowsay'
+alias fcow 'clear && fortune | cowsay'
 
 function os_age
     set birth_install (stat -c %W /)
