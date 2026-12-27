@@ -104,6 +104,11 @@ primary_color = "#2f9fbd"
 secondary_color = "#5fd0a0"
 background = false
 
+[shell]
+settings_window_translucent = true
+card_borders = false
+button_borders = false
+
 # Launcher: only search and results.
 [shell.launcher]
 layout = "simple"
@@ -116,3 +121,8 @@ show_app_origin_indicator = false
 # See-through panels; Umbriel blurs what is behind them.
 [shell.panel]
 transparency_mode = "glass"
+# Float above the bar. Attached panels copy the bar's solid background.
+control_center_placement = "floating"
+session_placement = "floating"
+wallpaper_placement = "floating"
+floating_offset = 12
