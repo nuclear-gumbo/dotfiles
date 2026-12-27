@@ -42,7 +42,7 @@ show_label = false
 [theme]
 mode = "dark"
 source = "custom"
-custom_palette = "Hearth"
+custom_palette = "Tidepool"
 
 [theme.templates]
 builtin_ids = [ "kitty", "umbriel", "kcolorscheme", "luciole" ]
@@ -105,8 +105,8 @@ wave_thickness = 1.0
 inner_diameter = 0.7
 fade_when_idle = false
 # Deeper versions of the Tidepool teal and green; the glow washes out the originals.
-primary_color = "#c8584f"
-secondary_color = "#e39c5f"
+primary_color = "#2f9fbd"
+secondary_color = "#5fd0a0"
 background = false
 
 [shell]

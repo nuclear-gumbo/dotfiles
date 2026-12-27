@@ -24,7 +24,11 @@ Tidepool (above) is cool blues and greens. Hearth is warm reds and browns:
 
 ![Hearth](assets/hearth1.png)
 
-Switch with `dots palette Hearth` or `dots palette Tidepool`.
+Ash is plain dark mode in soft greys, with very little color:
+
+![Ash](assets/ash1.png)
+
+Switch with `dots palette NAME`.
 
 ## Install
 

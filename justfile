@@ -53,7 +53,7 @@ link:
         fi
     done
 
-# Switch the color palette: Tidepool or Hearth
+# Switch the color palette: Tidepool, Hearth or Ash
 palette name:
     #!/usr/bin/env python3
     import json, pathlib, re, subprocess, sys
