@@ -103,3 +103,16 @@ fade_when_idle = false
 primary_color = "#2f9fbd"
 secondary_color = "#5fd0a0"
 background = false
+
+# Launcher: only search and results.
+[shell.launcher]
+layout = "simple"
+categories = false
+compact = true
+show_settings_button = false
+show_session_button = false
+show_app_origin_indicator = false
+
+# See-through panels; Umbriel blurs what is behind them.
+[shell.panel]
+transparency_mode = "glass"

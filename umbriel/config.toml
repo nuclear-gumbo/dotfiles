@@ -150,6 +150,17 @@ default_floating_size_px = { width = 1054, height = 900 }
 default_position = { x = 0, y = 15, anchor = "top" }
 
 # ==============================================================================
+# Layer rules
+
+# Blur behind Noctalia's launcher, panels, notifications and OSDs
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|panel|attached-panel|osd)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+blur_optimized = false
+
+# ==============================================================================
 # Keybinds. This table replaces Umbriel's built-in binds.
 
 [keybinds]
