@@ -29,4 +29,4 @@ sort_descending = true
 terminal_command = "kitty"
 thumbnail_policy = "all"
 type_column_width = 152
-view_mode = "miller"
+view_mode = "list"

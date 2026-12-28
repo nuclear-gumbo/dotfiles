@@ -41,6 +41,9 @@ show_label = false
 [widget.brightness]
 show_label = false
 
+[widget.battery]
+show_label = false
+
 # Tidepool: custom palette in palettes/Tidepool.json. Tokyo Night backup:
 # ~/.local/share/theme-backups/tokyo-night-2026-12-20/
 [theme]
