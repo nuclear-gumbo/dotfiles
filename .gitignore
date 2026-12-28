@@ -1,2 +1,9 @@
 *.bak
 fish/fish_variables
+
+# fstui's other files can list private hosts, so only the theme is tracked
+/fstui/*
+!/fstui/themes/
+!/fstui/config.d/
+/fstui/config.d/*
+!/fstui/config.d/10-theme.yaml

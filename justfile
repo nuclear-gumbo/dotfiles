@@ -108,7 +108,7 @@ _palette-sync:
         path = pathlib.Path(path)
         old = text = path.read_text()
         for pattern, value in values:
-            text, count = re.subn(rf'^({pattern} ?= ?)"[^"]*"', rf'\g<1>"{value}"', text, flags=re.M)
+            text, count = re.subn(rf"^({pattern}).*$", lambda m: m[1] + json.dumps(value), text, flags=re.M)
             if not count:
                 sys.exit(f"{pattern} not found in {path}")
         if text == old:
@@ -120,12 +120,14 @@ _palette-sync:
         return True
 
     start, mid, end = extra["graph"]
-    visualizer = [(r" *primary_color", extra["visualizer"][0]), (r" *secondary_color", extra["visualizer"][1])]
-    edit("noctalia/config.toml", [("custom_palette", name), *visualizer])
-    if edit("noctalia/templates/btop.theme", [
-        (r"theme\[\w+_start\]", start), (r"theme\[\w+_mid\]", mid), (r"theme\[\w+_end\]", end),
-        (r"theme\[(?:\w+_box|div_line)\]", extra["graph_box"]),
-    ]):
+    visualizer = [(r" *primary_color = ", extra["visualizer"][0]), (r" *secondary_color = ", extra["visualizer"][1])]
+    edit("noctalia/config.toml", [("custom_palette = ", name), *visualizer])
+    btop = edit("noctalia/templates/btop.theme", [
+        (r"theme\[\w+_start\]=", start), (r"theme\[\w+_mid\]=", mid), (r"theme\[\w+_end\]=", end),
+        (r"theme\[(?:\w+_box|div_line)\]=", extra["graph_box"]),
+    ])
+    fstui = edit("noctalia/templates/fstui.yaml", [("  meter: ", extra["graph"])])
+    if btop or fstui:
         noctalia("templates-apply")
     # Noctalia keeps its own copy of the visualizer once widgets are edited on screen. It ignores text it wrote
     # before, so the note makes this new.
@@ -137,7 +139,7 @@ _palette-sync:
 theme app="":
     #!/usr/bin/env bash
     set -euo pipefail
-    linked=(btop eza fastfetch kitty luciole nvim starship tmux umbriel zed)  # colors live in their config folder
+    linked=(btop eza fastfetch fstui kitty luciole nvim starship tmux umbriel zed)  # colors live in their config folder
     setup=(obsidian tuta zen)  # need a step of their own
     apps=("${linked[@]}" "${setup[@]}")
     [[ -n "$1" ]] || { echo "Usage: dots theme NAME"; echo "Apps: all ${apps[*]}"; exit 0; }
