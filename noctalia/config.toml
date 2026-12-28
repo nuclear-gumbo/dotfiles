@@ -68,6 +68,11 @@ input_path = "templates/obsidian.css"
 output_path = "~/.config/noctalia/generated/obsidian.css"
 post_hook = "just -f ~/Projects/dotfiles/justfile _obsidian-refresh"
 
+[theme.templates.user.tmux]
+input_path = "templates/tmux.conf"
+output_path = "~/.config/tmux/colors.conf"
+post_hook = "tmux source-file ~/.config/tmux/colors.conf 2>/dev/null || true"
+
 [theme.templates.user.zen-chrome]
 input_path = "templates/zen-userChrome.css"
 output_path = "~/.config/noctalia/generated/zen-userChrome.css"

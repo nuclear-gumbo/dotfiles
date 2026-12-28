@@ -14,6 +14,18 @@ alias dig doggo
 alias dots 'just -f ~/Projects/dotfiles/justfile'
 alias fcow 'clear && fortune | cowsay'
 
+# Start or rejoin tmux. "t" uses the folder name, "t name" uses that name.
+function t
+    set -l name (test -n "$argv[1]"; and echo $argv[1]; or basename $PWD)
+    set name (string replace -ra '[.: ]' _ -- $name)
+    if set -q TMUX
+        tmux has-session -t "=$name" 2>/dev/null; or tmux new-session -ds $name -c $PWD
+        tmux switch-client -t "=$name"
+    else
+        tmux new-session -As $name -c $PWD
+    end
+end
+
 function os_age
     set birth_install (stat -c %W /)
     set current (date +%s)

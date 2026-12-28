@@ -1,0 +1,35 @@
+  Prefix = Ctrl+a. Press it, let go, then the key.
+
+  SPLITS
+  prefix |          split left/right
+  prefix -          split top/bottom
+  Ctrl+h j k l      move between splits (and nvim splits)
+  prefix H J K L    resize
+  prefix z          zoom in or out
+  prefix x          close split
+
+  WINDOWS
+  prefix c          new window
+  Alt+1 ... 9       go to window
+  prefix Tab        last window
+  prefix ,          rename
+  prefix < >        move left or right
+  prefix X          close window
+
+  SESSIONS
+  prefix s          pick a session
+  prefix S          new session
+  prefix d          detach (everything keeps running)
+  prefix Q          close session
+
+  COPY
+  prefix Enter      scroll and copy: v select, y copy, q quit
+  prefix /          search up
+  mouse drag        copy
+
+  OTHER
+  prefix g          floating shell (exit to close)
+  prefix Ctrl+l     clear screen
+  prefix r          reload config
+
+  q closes this. From fish, "t" starts or rejoins tmux.

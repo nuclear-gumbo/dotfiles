@@ -17,6 +17,8 @@ Each folder is linked to the same name in `~/.config`. Custom color palettes are
 | ![nvim](assets/nvim1.png) | ![zed](assets/zed1.png) |
 | **luciole** | **btop** |
 | ![luciole](assets/luciole1.png) | ![btop](assets/btop1.png) |
+| **tmux** | |
+| ![tmux](assets/tmux1.png) | |
 
 ## Palettes
 
@@ -64,3 +66,5 @@ dots palette NAME      # switch colors
 ```
 
 `dots` is a fish alias for `just` in this repo.
+
+For tmux, `t` starts or rejoins a session. Press `Ctrl+a` then `?` for the keys.
