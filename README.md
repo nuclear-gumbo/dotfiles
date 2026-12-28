@@ -48,6 +48,8 @@ For the Zen Browser theme, run `just zen` and restart Zen.
 
 For the Obsidian theme, quit Obsidian and run `just obsidian`.
 
+For the Tuta Mail theme, quit Tuta and run `just tuta`.
+
 `patches` has Portage user patches. The Noctalia one makes the simple launcher narrower:
 
 ```sh

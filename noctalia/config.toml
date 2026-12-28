@@ -28,6 +28,10 @@ length = 8
 format = "{:%I:%M %p}"
 tooltip_format = "{:%A, %B %d, %Y}"
 
+# App icons collapse into a pop-up, opened with the arrow.
+[widget.tray]
+drawer = true
+
 [widget.network]
 show_label = false
 
@@ -72,6 +76,11 @@ post_hook = "just -f ~/Projects/dotfiles/justfile _obsidian-refresh"
 input_path = "templates/tmux.conf"
 output_path = "~/.config/tmux/colors.conf"
 post_hook = "tmux source-file ~/.config/tmux/colors.conf 2>/dev/null || true"
+
+[theme.templates.user.tuta]
+input_path = "templates/tuta.json"
+output_path = "~/.config/noctalia/generated/tuta.json"
+post_hook = "just -f ~/Projects/dotfiles/justfile _tuta-refresh"
 
 [theme.templates.user.zen-chrome]
 input_path = "templates/zen-userChrome.css"

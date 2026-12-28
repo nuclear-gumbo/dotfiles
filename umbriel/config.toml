@@ -9,7 +9,7 @@ files = ["noctalia.toml"]
 # pam_kwallet_init hands the login password to ksecretd (KWallet), as Plasma does.
 # Noctalia waits up to 5s for ksecretd to own org.freedesktop.secrets, so its first
 # secret lookup does not D-Bus-activate a second, locked ksecretd.
-autostart = ["/usr/libexec/pam_kwallet_init; i=0; until busctl --user status org.freedesktop.secrets >/dev/null 2>&1 || [ $i -ge 50 ]; do i=$((i+1)); sleep 0.1; done; exec noctalia"]
+autostart = ["/usr/libexec/pam_kwallet_init; i=0; until busctl --user status org.freedesktop.secrets >/dev/null 2>&1 || [ $i -ge 50 ]; do i=$((i+1)); sleep 0.1; done; exec noctalia", "just -f ~/Projects/dotfiles/justfile _tuta-refresh"]
 # hotkey-overlay { skip-at-startup }
 show_cheatsheet = false
 
@@ -128,9 +128,9 @@ blur = true
 match.app_id = ['Bitwarden$', '^dev\.zed\.Zed$', '^kitty$', 'nemo$', '^dev\.noctalia\.luciole$', '^md\.obsidian\.Obsidian$']
 opacity = 0.85
 
-# Lighter touch for the browser, so pages stay readable
+# Lighter touch for the browser and mail, so pages stay readable
 [[window_rule]]
-match.app_id = 'zen$'
+match.app_id = ['zen$', '^tutanota-desktop$']
 opacity = 0.94
 
 [[window_rule]]

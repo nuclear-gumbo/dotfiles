@@ -148,6 +148,48 @@ obsidian:
         appearance.write_text(json.dumps(data, indent=2))
         print("themed", vault["path"])
 
+# Add the theme to Tuta Mail and select it (quit Tuta first)
+tuta mode="setup":
+    #!/usr/bin/env python3
+    import fcntl, json, os, pathlib, re, subprocess, sys, time
+    conf = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config"), "tutanota-desktop/conf.json")
+    setup = sys.argv[1] == "setup"
+    running = lambda: subprocess.run(["pgrep", "-f", "/tutanota-desktop$"], stdout=subprocess.DEVNULL).returncode == 0
+    if not conf.is_file():
+        sys.exit("No Tuta settings found, open Tuta once first" if setup else 0)
+    if setup and running():
+        sys.exit("Quit Tuta first (also from the tray), or it will undo the change")
+    lock = open(pathlib.Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "dots-tuta.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | (0 if setup else fcntl.LOCK_NB))
+    except BlockingIOError:
+        sys.exit(0)  # already waiting for Tuta to quit
+    while running():
+        time.sleep(0.5)
+    data = json.loads(conf.read_text())
+    themes = data.get("themes") or []
+    base = next((t for t in themes if t["themeId"] == "dark"), None)
+    if not base:
+        sys.exit("Open Tuta once first" if setup else 0)
+    if not setup and not any(t["themeId"] == "noctalia" for t in themes):
+        sys.exit(0)
+    colors = json.loads(pathlib.Path("noctalia/generated/tuta.json").read_text())
+    logo = re.sub(r"fill: ?#[0-9A-Fa-f]+", "fill: " + colors.pop("logo_color"), base["logo"])
+    theme = {**base, **colors, "themeId": "noctalia", "logo": logo}
+    data["themes"] = [t for t in themes if t["themeId"] != "noctalia"] + [theme]
+    if setup:
+        data["selectedTheme"] = "noctalia"
+    new = conf.with_suffix(".new")
+    new.touch(mode=0o600)
+    new.write_text(json.dumps(data, indent=2, ensure_ascii=False))
+    new.chmod(conf.stat().st_mode & 0o777)
+    new.replace(conf)
+    print("themed Tuta")
+
+# Tuta reads its theme at startup and saves over it while open, so wait in the background for it to quit
+_tuta-refresh:
+    @setsid -f just tuta refresh >/dev/null 2>&1 </dev/null
+
 # Obsidian only notices a linked theme when the link itself is replaced
 _obsidian-refresh:
     #!/usr/bin/env python3
