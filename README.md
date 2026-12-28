@@ -17,8 +17,8 @@ Each folder is linked to the same name in `~/.config`. Custom color palettes are
 | ![nvim](assets/nvim1.png) | ![zed](assets/zed1.png) |
 | **luciole** | **btop** |
 | ![luciole](assets/luciole1.png) | ![btop](assets/btop1.png) |
-| **tmux** | |
-| ![tmux](assets/tmux1.png) | |
+| **tmux** | **obsidian** |
+| ![tmux](assets/tmux1.png) | ![obsidian](assets/obsidian1.png) |
 
 ## Palettes
 
