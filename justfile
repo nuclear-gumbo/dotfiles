@@ -102,7 +102,7 @@ palette name:
 theme app="":
     #!/usr/bin/env bash
     set -euo pipefail
-    linked=(btop eza fastfetch kitty luciole nvim tmux umbriel zed)  # colors live in their config folder
+    linked=(btop eza fastfetch kitty luciole nvim starship tmux umbriel zed)  # colors live in their config folder
     setup=(obsidian tuta zen)  # need a step of their own
     apps=("${linked[@]}" "${setup[@]}")
     [[ -n "$1" ]] || { echo "Usage: dots theme NAME"; echo "Apps: all ${apps[*]}"; exit 0; }
@@ -117,9 +117,11 @@ theme app="":
             just "_theme-$app" 2> >(grep -v '^error: [Rr]ecipe' >&2) || failed=1
             continue
         fi
-        dest="{{config}}/$app"
-        [[ -e "$dest" || -L "$dest" ]] || ln -s "$PWD/$app" "$dest"
-        if [[ "$(readlink -f "$dest")" == "$PWD/$app" ]]; then
+        name="$app"
+        [[ "$app" == starship ]] && name=starship.toml
+        dest="{{config}}/$name"
+        [[ -e "$dest" || -L "$dest" ]] || ln -s "$PWD/$name" "$dest"
+        if [[ "$(readlink -f "$dest")" == "$PWD/$name" ]]; then
             echo "themed $app"
         else
             echo "skipped $app: $dest is not linked to this repo" >&2

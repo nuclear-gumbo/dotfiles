@@ -72,6 +72,11 @@ input_path = "templates/obsidian.css"
 output_path = "~/.config/noctalia/generated/obsidian.css"
 post_hook = "just -f ~/Projects/dotfiles/justfile _obsidian-refresh"
 
+# Written to the repo itself, since writing to the link in ~/.config could replace it
+[theme.templates.user.starship]
+input_path = "templates/starship.toml"
+output_path = "~/Projects/dotfiles/starship.toml"
+
 [theme.templates.user.tmux]
 input_path = "templates/tmux.conf"
 output_path = "~/.config/tmux/colors.conf"
