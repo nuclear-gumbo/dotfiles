@@ -99,6 +99,10 @@ output_path = "~/.config/noctalia/generated/zen-userContent.css"
 input_path = "templates/zed.json"
 output_path = "~/.config/zed/themes/noctalia.json"
 
+# Wallpapers can have their own palette. This updates the colors Noctalia does not handle.
+[hooks]
+colors_changed = "just -f ~/Projects/dotfiles/justfile _palette-sync"
+
 # Shorter toasts: 3 s instead of the 6 s default, for every app and urgency.
 [notification.filter.all]
 enabled = true

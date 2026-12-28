@@ -30,7 +30,7 @@ Ash is plain dark mode in soft greys, with very little color:
 
 ![Ash](assets/ash1.png)
 
-Switch with `dots palette NAME`.
+Switch with `dots palette NAME`. A favorite wallpaper can also have its own palette, set in the wallpaper picker.
 
 ## Install
 

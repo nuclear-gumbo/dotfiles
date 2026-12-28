@@ -56,47 +56,82 @@ link:
 # Switch the color palette: Tidepool, Hearth or Ash
 palette name:
     #!/usr/bin/env python3
-    import json, pathlib, re, subprocess, sys
+    import pathlib, subprocess, sys, time, tomllib
     name = sys.argv[1]
+    names = sorted(p.stem for p in pathlib.Path("color-palettes").glob("*.json"))
+    if name not in names:
+        sys.exit("No such palette. Available: " + ", ".join(names))
+
+    def noctalia(*command):
+        return subprocess.run(["noctalia", "msg", *command], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+
+    # Favorite wallpapers can have their own palette, which wins over this one, so move to one that matches
+    state = pathlib.Path.home() / ".local/state/noctalia/settings.toml"
+    favorites = tomllib.loads(state.read_text()).get("wallpaper", {}).get("favorite", []) if state.is_file() else []
+    pins = {f["path"]: f.get("custom_palette", f["palette_source"]) for f in favorites if "palette_source" in f}
+    wallpaper = noctalia("wallpaper-get")
+    if pins.get(wallpaper, name) != name:
+        match = next((path for path, palette in pins.items() if palette == name and pathlib.Path(path).is_file()), None)
+        if not match:
+            sys.exit(f"{pathlib.Path(wallpaper).name} is set to {pins[wallpaper]}. Pick another wallpaper first.")
+        noctalia("wallpaper-set", match)
+        print("Wallpaper:", pathlib.Path(match).name)
+    noctalia("color-scheme-set", "custom", name)
+    for _ in range(20):
+        if noctalia("color-scheme-get") == f"custom {name}":
+            break
+        time.sleep(0.1)
+    else:
+        sys.exit("Noctalia is still using " + noctalia("color-scheme-get"))
+    subprocess.run(["just", "_palette-sync"], check=True)
+    print("Switched to", name)
+
+# Noctalia runs this when colors change. Fills in the colors its templates cannot derive from the palette
+_palette-sync:
+    #!/usr/bin/env python3
+    import fcntl, json, os, pathlib, re, subprocess, sys, time
+    lock = open(pathlib.Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "dots-palette.lock"), "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    time.sleep(0.5)  # let Noctalia finish saving its own settings
+
+    def noctalia(*command):
+        return subprocess.run(["noctalia", "msg", *command], check=True, stdout=subprocess.PIPE, text=True).stdout.strip()
+
+    kind, _, name = noctalia("color-scheme-get").partition(" ")
     source = pathlib.Path("color-palettes", name + ".json")
-    if not source.is_file():
-        sys.exit("No such palette. Available: " + ", ".join(sorted(p.stem for p in source.parent.glob("*.json"))))
+    if kind != "custom" or not source.is_file():
+        sys.exit(0)
     extra = json.loads(source.read_text())["extra"]
 
-    def edit(path, values):
+    def edit(path, values, note=""):
+        """Set the values and return whether anything changed"""
         path = pathlib.Path(path)
-        text = path.read_text()
+        old = text = path.read_text()
         for pattern, value in values:
             text, count = re.subn(rf'^({pattern} ?= ?)"[^"]*"', rf'\g<1>"{value}"', text, flags=re.M)
             if not count:
                 sys.exit(f"{pattern} not found in {path}")
-        return path, text
+        if text == old:
+            return False
+        new = path.with_suffix(".new")
+        new.write_text(note + text)
+        new.chmod(path.stat().st_mode & 0o777)
+        new.replace(path)
+        return True
 
-    # Colors the templates cannot derive from the palette
     start, mid, end = extra["graph"]
-    changes = [
-        edit("noctalia/templates/btop.theme", [
-            (r"theme\[\w+_start\]", start), (r"theme\[\w+_mid\]", mid), (r"theme\[\w+_end\]", end),
-            (r"theme\[(?:\w+_box|div_line)\]", extra["graph_box"]),
-        ]),
-        edit("noctalia/config.toml", [
-            ("custom_palette", name),
-            ("primary_color", extra["visualizer"][0]), ("secondary_color", extra["visualizer"][1]),
-        ]),
-    ]
-    for path, text in changes:
-        path.write_text(text)
-    for command in (["config-reload"], ["color-scheme-set", "custom", name], ["templates-apply"]):
-        subprocess.run(["noctalia", "msg", *command], check=True, stdout=subprocess.DEVNULL)
-    # Noctalia keeps its own copy of the visualizer once widgets are edited on screen.
-    # Write it last, since switching the palette saves the old one again.
+    visualizer = [(r" *primary_color", extra["visualizer"][0]), (r" *secondary_color", extra["visualizer"][1])]
+    edit("noctalia/config.toml", [("custom_palette", name), *visualizer])
+    if edit("noctalia/templates/btop.theme", [
+        (r"theme\[\w+_start\]", start), (r"theme\[\w+_mid\]", mid), (r"theme\[\w+_end\]", end),
+        (r"theme\[(?:\w+_box|div_line)\]", extra["graph_box"]),
+    ]):
+        noctalia("templates-apply")
+    # Noctalia keeps its own copy of the visualizer once widgets are edited on screen. It ignores text it wrote
+    # before, so the note makes this new.
     state = pathlib.Path.home() / ".local/state/noctalia/settings.toml"
     if state.is_file() and "primary_color" in state.read_text():
-        path, text = edit(state, [
-            (r" *primary_color", extra["visualizer"][0]), (r" *secondary_color", extra["visualizer"][1]),
-        ])
-        path.write_text(text)
-    print("Switched to", name)
+        edit(state, visualizer, f"# {time.time()}\n")
 
 # Theme one app, or "all". Without a name, list the apps
 theme app="":
