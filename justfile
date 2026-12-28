@@ -98,13 +98,43 @@ palette name:
         path.write_text(text)
     print("Switched to", name)
 
+# Theme one app, or "all". Without a name, list the apps
+theme app="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    linked=(btop eza fastfetch kitty luciole nvim tmux umbriel zed)  # colors live in their config folder
+    setup=(obsidian tuta zen)  # need a step of their own
+    apps=("${linked[@]}" "${setup[@]}")
+    [[ -n "$1" ]] || { echo "Usage: dots theme NAME"; echo "Apps: all ${apps[*]}"; exit 0; }
+    if [[ "$1" != all ]]; then
+        [[ " ${apps[*]} " == *" $1 "* ]] || { echo "Can't theme $1. Apps: all ${apps[*]}" >&2; exit 1; }
+        apps=("$1")
+    fi
+    noctalia msg templates-apply >/dev/null
+    failed=0
+    for app in "${apps[@]}"; do
+        if [[ " ${setup[*]} " == *" $app "* ]]; then
+            just "_theme-$app" 2> >(grep -v '^error: [Rr]ecipe' >&2) || failed=1
+            continue
+        fi
+        dest="{{config}}/$app"
+        [[ -e "$dest" || -L "$dest" ]] || ln -s "$PWD/$app" "$dest"
+        if [[ "$(readlink -f "$dest")" == "$PWD/$app" ]]; then
+            echo "themed $app"
+        else
+            echo "skipped $app: $dest is not linked to this repo" >&2
+            failed=1
+        fi
+    done
+    [[ "$1" == all ]] || exit "$failed"
+
 # Link the Zen Browser theme into the active profile (restart Zen after)
-zen:
+_theme-zen:
     #!/usr/bin/env bash
     set -euo pipefail
     zen="{{config}}/zen"
     profile="$zen/$(sed -n 's/^Default=//p' "$zen/installs.ini" | head -n1)"
-    [[ -f "$profile/prefs.js" ]] || { echo "No Zen profile found, start Zen once first" >&2; exit 1; }
+    [[ -f "$profile/prefs.js" ]] || { echo "skipped zen: no profile found, open Zen once first" >&2; exit 1; }
     mkdir -p "$profile/chrome"
     for name in userChrome userContent; do
         dest="$profile/chrome/$name.css"
@@ -113,20 +143,20 @@ zen:
             continue
         fi
         ln -sfn "$PWD/noctalia/generated/zen-$name.css" "$dest"
-        echo "linked $dest"
     done
     pref='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
     grep -qsF "$pref" "$profile/user.js" || echo "$pref" >> "$profile/user.js"
+    echo "themed zen"
 
 # Turn on the Obsidian theme in every vault (quit Obsidian first)
-obsidian:
+_theme-obsidian:
     #!/usr/bin/env python3
     import json, os, pathlib, subprocess, sys
     config = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config"), "obsidian/obsidian.json")
     if not config.is_file():
-        sys.exit("No Obsidian vaults found, open Obsidian once first")
+        sys.exit("skipped obsidian: no vaults found, open Obsidian once first")
     if subprocess.run(["pgrep", "-x", "obsidian"], stdout=subprocess.DEVNULL).returncode == 0:
-        sys.exit("Quit Obsidian first, or it may undo the change")
+        sys.exit("skipped obsidian: quit it first, or it may undo the change")
     css = pathlib.Path("noctalia/generated/obsidian.css").resolve()
     for vault in json.loads(config.read_text())["vaults"].values():
         settings = pathlib.Path(vault["path"], ".obsidian")
@@ -146,19 +176,19 @@ obsidian:
         if "noctalia" not in snippets:
             snippets.append("noctalia")
         appearance.write_text(json.dumps(data, indent=2))
-        print("themed", vault["path"])
+        print("themed obsidian:", vault["path"])
 
 # Add the theme to Tuta Mail and select it (quit Tuta first)
-tuta mode="setup":
+_theme-tuta mode="setup":
     #!/usr/bin/env python3
     import fcntl, json, os, pathlib, re, subprocess, sys, time
     conf = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config"), "tutanota-desktop/conf.json")
     setup = sys.argv[1] == "setup"
     running = lambda: subprocess.run(["pgrep", "-f", "/tutanota-desktop$"], stdout=subprocess.DEVNULL).returncode == 0
     if not conf.is_file():
-        sys.exit("No Tuta settings found, open Tuta once first" if setup else 0)
+        sys.exit("skipped tuta: open it once first" if setup else 0)
     if setup and running():
-        sys.exit("Quit Tuta first (also from the tray), or it will undo the change")
+        sys.exit("skipped tuta: quit it first (also from the tray), or it will undo the change")
     lock = open(pathlib.Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "dots-tuta.lock"), "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | (0 if setup else fcntl.LOCK_NB))
@@ -170,7 +200,7 @@ tuta mode="setup":
     themes = data.get("themes") or []
     base = next((t for t in themes if t["themeId"] == "dark"), None)
     if not base:
-        sys.exit("Open Tuta once first" if setup else 0)
+        sys.exit("skipped tuta: open it once first" if setup else 0)
     if not setup and not any(t["themeId"] == "noctalia" for t in themes):
         sys.exit(0)
     colors = json.loads(pathlib.Path("noctalia/generated/tuta.json").read_text())
@@ -184,11 +214,11 @@ tuta mode="setup":
     new.write_text(json.dumps(data, indent=2, ensure_ascii=False))
     new.chmod(conf.stat().st_mode & 0o777)
     new.replace(conf)
-    print("themed Tuta")
+    print("themed tuta")
 
 # Tuta reads its theme at startup and saves over it while open, so wait in the background for it to quit
 _tuta-refresh:
-    @setsid -f just tuta refresh >/dev/null 2>&1 </dev/null
+    @setsid -f just _theme-tuta refresh >/dev/null 2>&1 </dev/null
 
 # Obsidian only notices a linked theme when the link itself is replaced
 _obsidian-refresh:

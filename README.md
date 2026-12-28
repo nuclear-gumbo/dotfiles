@@ -44,11 +44,7 @@ just link
 
 Existing configs are skipped, so move them out of the way first.
 
-For the Zen Browser theme, run `just zen` and restart Zen.
-
-For the Obsidian theme, quit Obsidian and run `just obsidian`.
-
-For the Tuta Mail theme, quit Tuta and run `just tuta`.
+Zen, Obsidian and Tuta Mail need one more step. Quit them, then run `just theme all`.
 
 `patches` has Portage user patches. The Noctalia one makes the simple launcher narrower:
 
@@ -65,6 +61,7 @@ dots diff              # show changes
 dots save "message"    # commit and push
 dots add NAME          # start tracking ~/.config/NAME
 dots palette NAME      # switch colors
+dots theme NAME        # theme one app, or "all"
 ```
 
 `dots` is a fish alias for `just` in this repo.
