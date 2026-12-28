@@ -125,7 +125,7 @@ blur = true
 
 # Opacity rule
 [[window_rule]]
-match.app_id = ['Bitwarden$', '^dev\.zed\.Zed$', '^kitty$', 'nemo$', '^dev\.noctalia\.luciole$']
+match.app_id = ['Bitwarden$', '^dev\.zed\.Zed$', '^kitty$', 'nemo$', '^dev\.noctalia\.luciole$', '^md\.obsidian\.Obsidian$']
 opacity = 0.85
 
 # Lighter touch for the browser, so pages stay readable

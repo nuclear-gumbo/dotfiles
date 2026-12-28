@@ -44,6 +44,8 @@ Existing configs are skipped, so move them out of the way first.
 
 For the Zen Browser theme, run `just zen` and restart Zen.
 
+For the Obsidian theme, quit Obsidian and run `just obsidian`.
+
 `patches` has Portage user patches. The Noctalia one makes the simple launcher narrower:
 
 ```sh

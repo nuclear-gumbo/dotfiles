@@ -117,3 +117,47 @@ zen:
     done
     pref='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
     grep -qsF "$pref" "$profile/user.js" || echo "$pref" >> "$profile/user.js"
+
+# Turn on the Obsidian theme in every vault (quit Obsidian first)
+obsidian:
+    #!/usr/bin/env python3
+    import json, os, pathlib, subprocess, sys
+    config = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config"), "obsidian/obsidian.json")
+    if not config.is_file():
+        sys.exit("No Obsidian vaults found, open Obsidian once first")
+    if subprocess.run(["pgrep", "-x", "obsidian"], stdout=subprocess.DEVNULL).returncode == 0:
+        sys.exit("Quit Obsidian first, or it may undo the change")
+    css = pathlib.Path("noctalia/generated/obsidian.css").resolve()
+    for vault in json.loads(config.read_text())["vaults"].values():
+        settings = pathlib.Path(vault["path"], ".obsidian")
+        if not settings.is_dir():
+            continue
+        link = settings / "snippets/noctalia.css"
+        link.parent.mkdir(exist_ok=True)
+        if link.exists() and not link.is_symlink():
+            print("skipped", link, "already exists")
+            continue
+        link.unlink(missing_ok=True)
+        link.symlink_to(css)
+        appearance = settings / "appearance.json"
+        data = json.loads(appearance.read_text()) if appearance.is_file() else {}
+        data["theme"] = "obsidian"  # Obsidian's name for dark mode
+        snippets = data.setdefault("enabledCssSnippets", [])
+        if "noctalia" not in snippets:
+            snippets.append("noctalia")
+        appearance.write_text(json.dumps(data, indent=2))
+        print("themed", vault["path"])
+
+# Obsidian only notices a linked theme when the link itself is replaced
+_obsidian-refresh:
+    #!/usr/bin/env python3
+    import json, os, pathlib
+    config = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config"), "obsidian/obsidian.json")
+    vaults = json.loads(config.read_text())["vaults"].values() if config.is_file() else []
+    for vault in vaults:
+        link = pathlib.Path(vault["path"], ".obsidian/snippets/noctalia.css")
+        if link.is_symlink():
+            new = link.with_suffix(".new")
+            new.unlink(missing_ok=True)
+            new.symlink_to(link.readlink())
+            new.replace(link)

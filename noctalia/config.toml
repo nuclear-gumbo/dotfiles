@@ -63,6 +63,11 @@ output_path = "~/.config/fastfetch/config.jsonc"
 input_path = "templates/nvim.lua"
 output_path = "~/.config/nvim/lua/palette.lua"
 
+[theme.templates.user.obsidian]
+input_path = "templates/obsidian.css"
+output_path = "~/.config/noctalia/generated/obsidian.css"
+post_hook = "just -f ~/Projects/dotfiles/justfile _obsidian-refresh"
+
 [theme.templates.user.zen-chrome]
 input_path = "templates/zen-userChrome.css"
 output_path = "~/.config/noctalia/generated/zen-userChrome.css"
