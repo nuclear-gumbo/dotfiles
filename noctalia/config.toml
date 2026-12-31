@@ -1,7 +1,7 @@
 # Bar layout; workspaces centered, icon-only indicators, 12-hour clock with date.
 
 [bar.default]
-background_opacity = 0.6
+background_opacity = 0.85
 center = [ "workspaces" ]
 end = [ "tray", "network", "bluetooth", "volume", "brightness", "battery", "clock" ]
 margin_ends = 0

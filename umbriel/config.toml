@@ -125,13 +125,13 @@ blur = true
 
 # Opacity rule
 [[window_rule]]
-match.app_id = ['Bitwarden$', '^dev\.zed\.Zed$', '^kitty$', 'nemo$', '^dev\.noctalia\.luciole$', '^md\.obsidian\.Obsidian$']
+match.app_id = ['Bitwarden$', '^dev\.zed\.Zed$', '^kitty$', 'nemo$', '^dev\.noctalia\.luciole$', '^md\.obsidian\.Obsidian$',]
 opacity = 0.85
 
-# Lighter touch for the browser and mail, so pages stay readable
-[[window_rule]]
-match.app_id = ['zen$', '^tutanota-desktop$']
-opacity = 0.94
+# Little softer for these
+#[[window_rule]]
+#match.app_id = ['zen$', '^tutanota-desktop$']
+#opacity = 0.96
 
 [[window_rule]]
 match.app_id = ['^org\.keepassxc\.KeePassXC$', '^org\.gnome\.World\.Secrets$', 'Bitwarden$']
