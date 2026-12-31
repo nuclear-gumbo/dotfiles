@@ -7,3 +7,9 @@ fish/fish_variables
 !/fstui/config.d/
 /fstui/config.d/*
 !/fstui/config.d/10-theme.yaml
+
+# only units written here are tracked, not the links systemctl enable makes
+/systemd/*
+!/systemd/user/
+/systemd/user/*
+!/systemd/user/rclone-files.service

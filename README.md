@@ -46,6 +46,16 @@ Existing configs are skipped, so move them out of the way first.
 
 Zen, Obsidian and Tuta Mail need one more step. Quit them, then run `just theme all`.
 
+`systemd/user` has custom user units. `rclone-files` mounts an rclone remote named `taildrive` at `/mnt/files`, so it
+needs that remote and that folder first:
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now rclone-files
+```
+
+A new unit also needs a line in `.gitignore`.
+
 `patches` has Portage user patches. The Noctalia one makes the simple launcher narrower:
 
 ```sh
